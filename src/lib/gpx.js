@@ -9,6 +9,7 @@ export function parseGpx(xmlText) {
   const name = nameEl?.textContent?.trim() || null
 
   const jumps = Array.from(doc.querySelectorAll('trk > extensions > jumps > jump')).map((el) => ({
+    type: el.getAttribute('type') === 'drop' ? 'drop' : 'jump',
     time: el.getAttribute('time') ? new Date(el.getAttribute('time')) : null,
     lat: Number.parseFloat(el.getAttribute('lat')),
     lon: Number.parseFloat(el.getAttribute('lon')),

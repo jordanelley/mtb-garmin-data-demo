@@ -4,8 +4,8 @@
     <name>Huck Yeah!</name>
     <extensions>
       <jumps>
-      <jump time="2026-12-02T04:41:45Z" lat="-45.0297078" lon="168.6446922" lengthM="8.94" angleDeg="45.8" hangTimeS="1.43" speedMs="6.24" dropM="0.88"/>
-      <jump time="2026-12-02T04:41:48Z" lat="-45.0299049" lon="168.6444086" lengthM="5.17" angleDeg="13.1" hangTimeS="0.63" speedMs="8.18" dropM="0.75"/>
+      <jump time="2026-12-02T04:41:45Z" lat="-45.0297078" lon="168.6446922" lengthM="8.94" angleDeg="45.8" hangTimeS="1.43" speedMs="6.24" dropM="0.88" type="drop"/>
+      <jump time="2026-12-02T04:41:48Z" lat="-45.0299049" lon="168.6444086" lengthM="9.4" angleDeg="20.6" hangTimeS="0.63" speedMs="8.18" dropM="0.75" measured="true"/>
       <jump time="2026-12-02T04:41:52Z" lat="-45.0300760" lon="168.6441884" lengthM="5.85" angleDeg="13.1" hangTimeS="0.78" speedMs="7.46" dropM="1.66"/>
       <jump time="2026-12-02T04:41:54Z" lat="-45.0301335" lon="168.6440152" lengthM="9.95" angleDeg="36.0" hangTimeS="1.43" speedMs="6.95" dropM="2.83"/>
       <jump time="2026-12-02T04:41:58Z" lat="-45.0300193" lon="168.6434228" lengthM="16.04" angleDeg="31.6" hangTimeS="1.56" speedMs="10.28" dropM="2.05"/>

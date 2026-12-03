@@ -452,7 +452,10 @@ export default function App() {
                   velocity is constant through the flight). Takeoff angle is solved from the vertical projectile equation using that
                   same hang time and the local trail gradient as a stand-in for the elevation drop between takeoff and landing. Hang
                   time, takeoff speed, and jump detection itself come from the recording device's onboard jump detection, not this app
-                  — the gradient-based elevation drop is the only estimated input, so treat the angle as approximate.
+                  — the gradient-based elevation drop is the only estimated input, so treat the angle as approximate. Drops (rolling off
+                  a ledge rather than launching off a ramp) don't have a meaningful takeoff angle, so they instead show the minimum fall
+                  height consistent with the hang time, assuming a level rollout — a sloped landing would make the real height larger,
+                  never smaller. Rows marked "measured" use a field measurement in place of the estimate.
                 </p>
               </>
             )}

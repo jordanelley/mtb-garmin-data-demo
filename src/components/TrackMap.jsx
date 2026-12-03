@@ -8,6 +8,12 @@ const PAD = 32
 const ACTIVITY_COLOR = '#fb8c00'
 const TOO_STEEP_COLOR = '#e53935'
 const JUMP_COLOR = '#8e24aa'
+const GRAVITY = 9.80665
+
+// See JumpTable.jsx for why drops use this instead of a takeoff angle.
+function minFallHeightM(hangTimeS) {
+  return 0.5 * GRAVITY * hangTimeS * hangTimeS
+}
 
 function useProjection(bounds) {
   return useMemo(() => {
@@ -258,10 +264,15 @@ export default function TrackMap({ track, mode, officialTrail, tooSteepRuns, act
         {hoveredJump && (
           <div className="chart-tooltip" style={{ left: tooltipPos.x + 12, top: tooltipPos.y + 12 }}>
             <div>
-              <strong>Jump{hoveredJump.measured ? ' (measured)' : ''}</strong>
+              <strong>
+                {hoveredJump.type === 'drop' ? 'Drop' : 'Jump'}
+                {hoveredJump.measured ? ' (measured)' : ''}
+              </strong>
             </div>
             <div>
-              {hoveredJump.lengthM.toFixed(1)}m long, {hoveredJump.angleDeg.toFixed(0)}° takeoff ({hoveredJump.hangTimeS.toFixed(2)}s hang time)
+              {hoveredJump.type === 'drop'
+                ? `${hoveredJump.lengthM.toFixed(1)}m long, ≥${minFallHeightM(hoveredJump.hangTimeS).toFixed(1)}m fall (${hoveredJump.hangTimeS.toFixed(2)}s hang time)`
+                : `${hoveredJump.lengthM.toFixed(1)}m long, ${hoveredJump.angleDeg.toFixed(0)}° takeoff (${hoveredJump.hangTimeS.toFixed(2)}s hang time)`}
             </div>
           </div>
         )}
