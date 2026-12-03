@@ -21,8 +21,33 @@ function findWindowNeighbors(distM, i, halfWindowM) {
   return [j1, j2]
 }
 
+/**
+ * Matches raw jump events (from GPX <extensions>) to the nearest track point by position, so
+ * each jump carries a distance-along-track. Position-based (not time-based) so this still works
+ * against an official trail's own spine points, and against a synthetic average-track whose
+ * per-point times are reconstructed from average speed rather than when the jump actually happened.
+ */
+function matchJumps(rawJumps, points, distM) {
+  if (!rawJumps?.length) return []
+  return rawJumps
+    .filter((j) => Number.isFinite(j.lat) && Number.isFinite(j.lon))
+    .map((j) => {
+      let nearestIdx = 0
+      let nearestDistM = Infinity
+      for (let i = 0; i < points.length; i++) {
+        const d = haversineMeters(points[i], j)
+        if (d < nearestDistM) {
+          nearestDistM = d
+          nearestIdx = i
+        }
+      }
+      return { ...j, idx: nearestIdx, distM: distM[nearestIdx] }
+    })
+    .sort((a, b) => a.distM - b.distM)
+}
+
 /** Builds a fully-derived track model (distances, gradient, estimated bank angle, berms) from raw parsed GPX points. */
-export function buildTrackModel(filename, name, rawPoints) {
+export function buildTrackModel(filename, name, rawPoints, rawJumps = []) {
   const points = rawPoints.filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lon))
   const n = points.length
 
@@ -148,6 +173,7 @@ export function buildTrackModel(filename, name, rawPoints) {
     centroid,
     points: derived,
     berms,
+    jumps: matchJumps(rawJumps, points, distM),
     hasTime,
     hasEle,
     totals: {

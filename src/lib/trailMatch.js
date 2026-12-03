@@ -33,10 +33,11 @@ function inBounds(p, b) {
 }
 
 /** Pre-processes an official trail once (on load) so matching against it later is cheap. */
-export function prepareOfficialTrail(name, points, officialGrade = null) {
+export function prepareOfficialTrail(name, points, officialGrade = null, jumps = []) {
   return {
     name,
     officialGrade,
+    jumps,
     points: downsample(points, MAX_SAMPLE_POINTS),
     bounds: boundsOf(points, BBOX_PAD_DEG),
   }

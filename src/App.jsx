@@ -5,6 +5,7 @@ import OfficialTrailList from './components/OfficialTrailList.jsx'
 import TrackMap from './components/TrackMap.jsx'
 import ElevationProfile from './components/ElevationProfile.jsx'
 import BermTable from './components/BermTable.jsx'
+import JumpTable from './components/JumpTable.jsx'
 import DataTable from './components/DataTable.jsx'
 import HammysReturnAudit from './components/HammysReturnAudit.jsx'
 import { parseGpx } from './lib/gpx.js'
@@ -81,8 +82,8 @@ export default function App() {
           files.map(async (f) => {
             const fileRes = await fetch(`${OFFICIAL_TRAILS_BASE_URL}${encodeURIComponent(f.name)}`)
             const text = await fileRes.text()
-            const { name, points } = parseGpx(text)
-            return prepareOfficialTrail(name || f.name, points, officialGradeFor(f.name))
+            const { name, points, jumps } = parseGpx(text)
+            return prepareOfficialTrail(name || f.name, points, officialGradeFor(f.name), jumps)
           }),
         )
         if (!cancelled) setOfficialTrails(trails)
@@ -177,8 +178,8 @@ export default function App() {
       const res = await fetch(`${GPX_BASE_URL}${encodeURIComponent(filename)}`)
       if (!res.ok) throw new Error(`Server returned ${res.status}`)
       const text = await res.text()
-      const { name, points } = parseGpx(text)
-      setTrack(buildTrackModel(filename, name, points))
+      const { name, points, jumps } = parseGpx(text)
+      setTrack(buildTrackModel(filename, name, points, jumps))
     } catch (err) {
       setTrackError(err.message)
     } finally {
@@ -218,9 +219,9 @@ export default function App() {
     for (const file of Array.from(fileList)) {
       try {
         const text = await file.text()
-        const { name, points } = parseGpx(text)
+        const { name, points, jumps } = parseGpx(text)
         const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
-        parsed.push({ id, name: file.name, size: file.size, track: buildTrackModel(file.name, name, points) })
+        parsed.push({ id, name: file.name, size: file.size, track: buildTrackModel(file.name, name, points, jumps) })
       } catch (err) {
         errors.push(`${file.name}: ${err.message}`)
       }
@@ -442,6 +443,19 @@ export default function App() {
               guide to relative berm steepness, not a measured value.
               {isTrailMode && ' In this average view, speed at each point is also averaged across matched rides, so treat it as indicative rather than precise.'}
             </p>
+
+            {activeTrack.jumps.length > 0 && (
+              <>
+                <JumpTable jumps={activeTrack.jumps} />
+                <p className="formula-note">
+                  <strong>How jump length and takeoff angle are estimated:</strong> length is takeoff speed × hang time (horizontal
+                  velocity is constant through the flight). Takeoff angle is solved from the vertical projectile equation using that
+                  same hang time and the local trail gradient as a stand-in for the elevation drop between takeoff and landing. Hang
+                  time, takeoff speed, and jump detection itself come from the recording device's onboard jump detection, not this app
+                  — the gradient-based elevation drop is the only estimated input, so treat the angle as approximate.
+                </p>
+              </>
+            )}
 
             <DataTable track={activeTrack} />
           </>

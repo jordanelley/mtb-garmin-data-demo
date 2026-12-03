@@ -153,6 +153,7 @@ export const GRADE_RULES = [
 // gradient-based classification above — this is what's printed on the trailhead signage, not
 // what the GPX math derives.
 const OFFICIAL_GRADE_BY_FILE = {
+  'Huck Yeah.gpx': 6,
   'hammy-s-return.gpx': 3,
   'lazy-vertigo.gpx': 3,
   'lower-hammy-s-track-16507.gpx': 3,

@@ -7,6 +7,7 @@ const VIEW_H = 420
 const PAD = 32
 const ACTIVITY_COLOR = '#fb8c00'
 const TOO_STEEP_COLOR = '#e53935'
+const JUMP_COLOR = '#8e24aa'
 
 function useProjection(bounds) {
   return useMemo(() => {
@@ -54,6 +55,8 @@ export default function TrackMap({ track, mode, officialTrail, tooSteepRuns, act
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 })
   const [showTooSteep, setShowTooSteep] = useState(true)
   const [showSteepBerms, setShowSteepBerms] = useState(true)
+  const [showJumps, setShowJumps] = useState(true)
+  const [hoveredJump, setHoveredJump] = useState(null)
 
   // Berms whose estimated bank angle would classify them at a harder grade than the matched
   // official trail is actually signed for — i.e. berms that exceed the official grading.
@@ -88,6 +91,7 @@ export default function TrackMap({ track, mode, officialTrail, tooSteepRuns, act
     setHoverIdx(best)
     setHoveredSteepRun(null)
     setHoveredBerm(null)
+    setHoveredJump(null)
     setTooltipPos({ x: e.clientX - rect.left, y: e.clientY - rect.top })
   }
 
@@ -96,6 +100,7 @@ export default function TrackMap({ track, mode, officialTrail, tooSteepRuns, act
     setTooltipPos({ x: e.clientX - rect.left, y: e.clientY - rect.top })
     setHoveredSteepRun(run)
     setHoveredBerm(null)
+    setHoveredJump(null)
     setHoverIdx(null)
   }
 
@@ -104,6 +109,16 @@ export default function TrackMap({ track, mode, officialTrail, tooSteepRuns, act
     setTooltipPos({ x: e.clientX - rect.left, y: e.clientY - rect.top })
     setHoveredBerm(berm)
     setHoveredSteepRun(null)
+    setHoveredJump(null)
+    setHoverIdx(null)
+  }
+
+  function handleJumpEnter(jump, e) {
+    const rect = containerRef.current.getBoundingClientRect()
+    setTooltipPos({ x: e.clientX - rect.left, y: e.clientY - rect.top })
+    setHoveredJump(jump)
+    setHoveredSteepRun(null)
+    setHoveredBerm(null)
     setHoverIdx(null)
   }
 
@@ -112,10 +127,14 @@ export default function TrackMap({ track, mode, officialTrail, tooSteepRuns, act
   return (
     <div className="chart-card">
       <h3>Track shape</h3>
-      {officialTrail && (
+      {(officialTrail || track.jumps.length > 0) && (
         <p className="map-legend">
-          <span className="swatch-dot" style={{ background: officialColor }} /> {officialTrail.name} (official, {officialTrail.officialGrade?.label ?? 'ungraded'})
-          <span className="swatch-dot" style={{ background: ACTIVITY_COLOR, marginLeft: 14 }} /> {activityLabel}
+          {officialTrail && (
+            <>
+              <span className="swatch-dot" style={{ background: officialColor }} /> {officialTrail.name} (official, {officialTrail.officialGrade?.label ?? 'ungraded'})
+              <span className="swatch-dot" style={{ background: ACTIVITY_COLOR, marginLeft: 14 }} /> {activityLabel}
+            </>
+          )}
           {tooSteepRuns?.length > 0 && (
             <label className="map-toggle">
               <input type="checkbox" checked={showTooSteep} onChange={(e) => setShowTooSteep(e.target.checked)} />
@@ -126,6 +145,12 @@ export default function TrackMap({ track, mode, officialTrail, tooSteepRuns, act
             <label className="map-toggle">
               <input type="checkbox" checked={showSteepBerms} onChange={(e) => setShowSteepBerms(e.target.checked)} />
               Show berms exceeding grade ({steepBerms.length})
+            </label>
+          )}
+          {track.jumps.length > 0 && (
+            <label className="map-toggle">
+              <input type="checkbox" checked={showJumps} onChange={(e) => setShowJumps(e.target.checked)} />
+              <span className="swatch-dot" style={{ background: JUMP_COLOR }} /> Show jumps ({track.jumps.length})
             </label>
           )}
         </p>
@@ -195,9 +220,38 @@ export default function TrackMap({ track, mode, officialTrail, tooSteepRuns, act
               />
             )
           })}
+
+          {showJumps && track.jumps.map((jump) => {
+            const pt = screenPoints[jump.idx]
+            return (
+              <circle
+                key={`jump-${jump.idx}`}
+                cx={pt.sx}
+                cy={pt.sy}
+                r={7}
+                fill={JUMP_COLOR}
+                stroke="#fff"
+                strokeWidth={2}
+                className="too-steep-marker"
+                onMouseEnter={(e) => handleJumpEnter(jump, e)}
+                onMouseLeave={() => setHoveredJump(null)}
+              />
+            )
+          })}
         </svg>
 
-        {hoveredBerm && (
+        {hoveredJump && (
+          <div className="chart-tooltip" style={{ left: tooltipPos.x + 12, top: tooltipPos.y + 12 }}>
+            <div>
+              <strong>Jump</strong>
+            </div>
+            <div>
+              {hoveredJump.lengthM.toFixed(1)}m long, {hoveredJump.angleDeg.toFixed(0)}° takeoff ({hoveredJump.hangTimeS.toFixed(2)}s hang time)
+            </div>
+          </div>
+        )}
+
+        {!hoveredJump && hoveredBerm && (
           <div className="chart-tooltip" style={{ left: tooltipPos.x + 12, top: tooltipPos.y + 12 }}>
             <div>
               <strong>Berm exceeds grade</strong>
@@ -209,7 +263,7 @@ export default function TrackMap({ track, mode, officialTrail, tooSteepRuns, act
           </div>
         )}
 
-        {!hoveredBerm && hoveredSteepRun && (
+        {!hoveredJump && !hoveredBerm && hoveredSteepRun && (
           <div className="chart-tooltip" style={{ left: tooltipPos.x + 12, top: tooltipPos.y + 12 }}>
             <div>
               <strong>Too steep</strong>
@@ -221,7 +275,7 @@ export default function TrackMap({ track, mode, officialTrail, tooSteepRuns, act
           </div>
         )}
 
-        {!hoveredSteepRun && !hoveredBerm && hovered && (
+        {!hoveredJump && !hoveredSteepRun && !hoveredBerm && hovered && (
           <div className="chart-tooltip" style={{ left: tooltipPos.x + 12, top: tooltipPos.y + 12 }}>
             <div>
               <strong>{(hovered.distM / 1000).toFixed(2)} km</strong> along track

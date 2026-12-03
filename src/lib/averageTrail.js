@@ -77,5 +77,10 @@ export function buildAverageTrack(officialTrail, matchedActivities) {
   })
 
   const rideWord = matchedActivities.length === 1 ? 'ride' : 'rides'
-  return buildTrackModel('average-track', `${officialTrail.name} — average of ${matchedActivities.length} ${rideWord}`, rawPoints)
+  return buildTrackModel(
+    'average-track',
+    `${officialTrail.name} — average of ${matchedActivities.length} ${rideWord}`,
+    rawPoints,
+    officialTrail.jumps,
+  )
 }

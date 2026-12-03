@@ -8,6 +8,17 @@ export function parseGpx(xmlText) {
   const nameEl = doc.querySelector('trk > name')
   const name = nameEl?.textContent?.trim() || null
 
+  const jumps = Array.from(doc.querySelectorAll('trk > extensions > jumps > jump')).map((el) => ({
+    time: el.getAttribute('time') ? new Date(el.getAttribute('time')) : null,
+    lat: Number.parseFloat(el.getAttribute('lat')),
+    lon: Number.parseFloat(el.getAttribute('lon')),
+    lengthM: Number.parseFloat(el.getAttribute('lengthM')),
+    angleDeg: Number.parseFloat(el.getAttribute('angleDeg')),
+    hangTimeS: Number.parseFloat(el.getAttribute('hangTimeS')),
+    speedMs: Number.parseFloat(el.getAttribute('speedMs')),
+    dropM: Number.parseFloat(el.getAttribute('dropM')),
+  }))
+
   const trkpts = Array.from(doc.querySelectorAll('trk > trkseg > trkpt'))
   if (trkpts.length === 0) {
     throw new Error('No track points found (expected <trk><trkseg><trkpt> elements)')
@@ -27,5 +38,5 @@ export function parseGpx(xmlText) {
     }
   })
 
-  return { name, points }
+  return { name, points, jumps }
 }

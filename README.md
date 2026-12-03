@@ -21,6 +21,10 @@ live, so new files show up on refresh with no rebuild.
   hover crosshair.
 - **Estimated berm bank angle** — turns are flagged where the estimated lean
   angle is 8° or more, bucketed into Mild / Moderate / Aggressive / Extreme.
+- **Jump length & takeoff angle** — if a track's GPX carries `<jump>`
+  extension data (hang time, takeoff speed — logged by a device with onboard
+  jump detection, e.g. a Garmin Edge), each jump is listed with its estimated
+  length and takeoff angle.
 - A raw point-by-point data table for every chart, so every value is reachable
   without hovering.
 
