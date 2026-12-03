@@ -258,7 +258,7 @@ export default function TrackMap({ track, mode, officialTrail, tooSteepRuns, act
         {hoveredJump && (
           <div className="chart-tooltip" style={{ left: tooltipPos.x + 12, top: tooltipPos.y + 12 }}>
             <div>
-              <strong>Jump</strong>
+              <strong>Jump{hoveredJump.measured ? ' (measured)' : ''}</strong>
             </div>
             <div>
               {hoveredJump.lengthM.toFixed(1)}m long, {hoveredJump.angleDeg.toFixed(0)}° takeoff ({hoveredJump.hangTimeS.toFixed(2)}s hang time)

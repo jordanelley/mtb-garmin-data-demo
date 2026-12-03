@@ -17,6 +17,7 @@ export function parseGpx(xmlText) {
     hangTimeS: Number.parseFloat(el.getAttribute('hangTimeS')),
     speedMs: Number.parseFloat(el.getAttribute('speedMs')),
     dropM: Number.parseFloat(el.getAttribute('dropM')),
+    measured: el.getAttribute('measured') === 'true',
   }))
 
   const trkpts = Array.from(doc.querySelectorAll('trk > trkseg > trkpt'))

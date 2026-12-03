@@ -491,6 +491,18 @@
   cursor: help;
 }
 
+.measured-tag {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #2e7d32;
+  border: 1px solid #2e7d32;
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin-left: 6px;
+  cursor: help;
+}
+
 /* ---------- tables ---------- */
 
 .table-scroll {

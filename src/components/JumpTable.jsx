@@ -27,7 +27,14 @@ export default function JumpTable({ jumps }) {
                 <td>{(j.distM / 1000).toFixed(2)} km</td>
                 <td>{j.hangTimeS.toFixed(2)} s</td>
                 <td>{j.lengthM.toFixed(1)} m</td>
-                <td>{j.angleDeg.toFixed(0)}°</td>
+                <td>
+                  {j.angleDeg.toFixed(0)}°
+                  {j.measured && (
+                    <span className="measured-tag" title="Confirmed against a field measurement, not just the gradient-based estimate">
+                      measured
+                    </span>
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>
