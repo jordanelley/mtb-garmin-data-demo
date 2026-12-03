@@ -4,13 +4,13 @@
     <name>Huck Yeah!</name>
     <extensions>
       <jumps>
-      <jump time="2026-12-02T04:41:45Z" lat="-45.0297078" lon="168.6446922" lengthM="8.94" angleDeg="40.1" hangTimeS="1.43" speedMs="6.24" dropM="2.50" measured="true"/>
-      <jump time="2026-12-02T04:41:48Z" lat="-45.0299049" lon="168.6444086" lengthM="9.4" angleDeg="20.6" hangTimeS="0.63" speedMs="8.18" dropM="0.75" measured="true"/>
+      <jump time="2026-12-02T04:41:45Z" lat="-45.0297078" lon="168.6446922" lengthM="8.94" angleDeg="45.8" hangTimeS="1.43" speedMs="6.24" dropM="0.88"/>
+      <jump time="2026-12-02T04:41:48Z" lat="-45.0299049" lon="168.6444086" lengthM="5.17" angleDeg="13.1" hangTimeS="0.63" speedMs="8.18" dropM="0.75"/>
       <jump time="2026-12-02T04:41:52Z" lat="-45.0300760" lon="168.6441884" lengthM="5.85" angleDeg="13.1" hangTimeS="0.78" speedMs="7.46" dropM="1.66"/>
       <jump time="2026-12-02T04:41:54Z" lat="-45.0301335" lon="168.6440152" lengthM="9.95" angleDeg="36.0" hangTimeS="1.43" speedMs="6.95" dropM="2.83"/>
       <jump time="2026-12-02T04:41:58Z" lat="-45.0300193" lon="168.6434228" lengthM="16.04" angleDeg="31.6" hangTimeS="1.56" speedMs="10.28" dropM="2.05"/>
       <jump time="2026-12-02T04:42:01Z" lat="-45.0299960" lon="168.6430110" lengthM="4.32" angleDeg="5.7" hangTimeS="0.44" speedMs="9.82" dropM="0.52"/>
-      <jump time="2026-12-02T04:42:05Z" lat="-45.0302427" lon="168.6425370" lengthM="9.2" angleDeg="51.0" hangTimeS="1.61" speedMs="10.18" measured="true"/>
+      <jump time="2026-12-02T04:42:05Z" lat="-45.0302427" lon="168.6425370" lengthM="16.37" angleDeg="34.2" hangTimeS="1.61" speedMs="10.18" dropM="1.56"/>
       <jump time="2026-12-02T04:42:08Z" lat="-45.0303703" lon="168.6422187" lengthM="15.44" angleDeg="34.2" hangTimeS="1.53" speedMs="10.11" dropM="0.97"/>
       <jump time="2026-12-02T04:42:13Z" lat="-45.0306152" lon="168.6417662" lengthM="13.54" angleDeg="37.4" hangTimeS="1.53" speedMs="8.86" dropM="1.10"/>
       <jump time="2026-12-02T04:42:15Z" lat="-45.0306887" lon="168.6413699" lengthM="9.21" angleDeg="40.0" hangTimeS="1.34" speedMs="6.89" dropM="1.01"/>
