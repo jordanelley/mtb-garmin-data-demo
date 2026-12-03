@@ -221,21 +221,36 @@ export default function TrackMap({ track, mode, officialTrail, tooSteepRuns, act
             )
           })}
 
-          {showJumps && track.jumps.map((jump) => {
+          {showJumps && track.jumps.map((jump, i) => {
             const pt = screenPoints[jump.idx]
             return (
-              <circle
-                key={`jump-${jump.idx}`}
-                cx={pt.sx}
-                cy={pt.sy}
-                r={7}
-                fill={JUMP_COLOR}
-                stroke="#fff"
-                strokeWidth={2}
-                className="too-steep-marker"
-                onMouseEnter={(e) => handleJumpEnter(jump, e)}
-                onMouseLeave={() => setHoveredJump(null)}
-              />
+              <g key={`jump-${jump.idx}`}>
+                <circle
+                  cx={pt.sx}
+                  cy={pt.sy}
+                  r={7}
+                  fill={JUMP_COLOR}
+                  stroke="#fff"
+                  strokeWidth={2}
+                  className="too-steep-marker"
+                  onMouseEnter={(e) => handleJumpEnter(jump, e)}
+                  onMouseLeave={() => setHoveredJump(null)}
+                />
+                <text
+                  x={pt.sx}
+                  y={pt.sy - 12}
+                  textAnchor="middle"
+                  fontSize={11}
+                  fontWeight={700}
+                  fill="#fff"
+                  stroke="#000"
+                  strokeWidth={3}
+                  paintOrder="stroke"
+                  pointerEvents="none"
+                >
+                  {i + 1}
+                </text>
+              </g>
             )
           })}
         </svg>
